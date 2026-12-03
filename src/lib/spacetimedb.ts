@@ -142,7 +142,7 @@ let livePromise: Promise<LiveConnection> | undefined;
 function buildConnection(config: SpacetimeConfig): Promise<LiveConnection> {
   return new Promise((resolve, reject) => {
     let settled = false;
-    const conn = DbConnection.builder()
+    DbConnection.builder()
       .withUri(config.host)
       .withDatabaseName(config.db)
       .withToken(readStoredToken(config))
@@ -161,7 +161,6 @@ function buildConnection(config: SpacetimeConfig): Promise<LiveConnection> {
         }
       })
       .build();
-    void conn;
   });
 }
 

@@ -10,6 +10,8 @@ export default defineConfig({
           name: "format",
           include: ["spacetimedb/format/**/*.test.ts"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
         },
       },
       {
@@ -17,6 +19,8 @@ export default defineConfig({
           name: "lifecycle",
           include: ["spacetimedb/lifecycle/**/*.test.ts"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
         },
       },
       {
@@ -33,6 +37,7 @@ export default defineConfig({
           exclude: [...configDefaults.exclude, "src/**/*.ssr.test.tsx"],
           // Why happy-dom, not node: docs/diagnostics-gates.md, Why the environments differ.
           environment: "happy-dom",
+          fakeTimers: { fakeNodeBuiltins: true },
           setupFiles: ["./src/test-setup.ts"],
         },
       },
@@ -42,6 +47,8 @@ export default defineConfig({
           name: "ssr",
           include: ["src/**/*.ssr.test.tsx"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
         },
       },
       {
@@ -49,6 +56,8 @@ export default defineConfig({
           name: "scripts",
           include: ["scripts/**/*.test.ts"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
         },
       },
       {
@@ -56,6 +65,8 @@ export default defineConfig({
           name: "e2e",
           include: ["e2e/**/*.test.ts"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
           globalSetup: ["./e2e/global-setup.ts"],
           // A whole Organizer session in a browser, not a unit: one test is
           // seconds, and the setup can be minutes on a cold container (the
@@ -77,6 +88,8 @@ export default defineConfig({
           name: "spacetimedb",
           include: ["spacetimedb/test/**/*.test.ts"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
         },
       },
       {
@@ -92,6 +105,8 @@ export default defineConfig({
           name: "connection",
           include: ["spacetimedb/connection/**/*.test.ts"],
           environment: "node",
+          fakeTimers: { fakeNodeBuiltins: true },
+          experimental: { traceTimeline: true },
           globalSetup: ["./spacetimedb/connection/global-setup.ts"],
           // Whole connection rounds against a local server: seconds,
           // not milliseconds; the setup publishes a module and can
