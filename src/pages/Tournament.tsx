@@ -639,8 +639,9 @@ function ReportDialog(props: {
 }) {
   const { t } = useI18n();
   function draftResetPerMatch<T>(initial: T) {
+    const readReportKey = () => props.reportKey;
     return createSignal<T>((): T => {
-      void props.reportKey;
+      readReportKey();
       return initial;
     });
   }
