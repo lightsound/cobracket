@@ -7,7 +7,7 @@ Project guidance for Claude Code.
 cobracket hosts and manages tournaments of any format, from the web or from chat (MCP). Direction: `docs/vision.md`. Domain glossary: `CONTEXT.md` — use its terms in code, docs, and commits. Decisions: `docs/adr/`. Current spec: `docs/specs/mvp.md`.
 
 <!-- solid2-agent-kit:solid-rules:start -->
-<!-- Managed by solid2-agent-kit v0.29.0. Do not edit inside this block; run `solid2-kit sync` to update. -->
+<!-- Managed by solid2-agent-kit v0.30.0. Do not edit inside this block; run `solid2-kit sync` to update. -->
 
 # Solid 2.0 — not React, not Solid 1.x
 
@@ -37,7 +37,9 @@ Claude Code) for full patterns, decision tables, and official documentation URLs
 2. **Never read reactive values at component-body top level.** The body runs once, untracked;
    `const v = count()` there is a frozen snapshot (Solid reports `[STRICT_READ_UNTRACKED]`
    in dev, naming the component). Carry the accessor
-   (the function itself) into JSX and call it there.
+   (the function itself) into JSX and call it there. Do not silence the report by
+   wrapping the read in `untrack()` — the snapshot stays frozen; move the read to
+   where its value is used.
 3. Signals are read by **calling** them: `{count()}` in JSX, not `{count}`.
 4. **Derived state is a function, not state + effect.** `const full = () => a() + b()`.
    Never write "a signal plus an effect that syncs it". That includes **reset**: to clear
@@ -128,6 +130,9 @@ Claude Code) for full patterns, decision tables, and official documentation URLs
    `Map`, `Set`, and `Date` are stored as-is, not proxied: `draft.selected.add(id)`
    changes the object but notifies nobody. Model sets as `Record<id, true>` (or an
    array), or assign a new instance in the setter (`draft.tags = new Set([...draft.tags, t])`).
+   A value — or a whole class — that a store must not proxy is marked with
+   `markRaw(...)` from `solid-js`, and the store then serves it as-is.
+   <!-- upstream:mark-raw-store -->
    The setter callback is a **synchronous** transaction: `setStore(async (draft) => …)`
    throws `[ASYNC_STORE_SETTER]` in dev (writes after the first `await` were silently
    lost before) <!-- upstream:async-store-setter-throws -->. `await` first, then call the setter (inside an `action`, `yield` first).
