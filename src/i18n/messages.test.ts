@@ -22,3 +22,13 @@ test("no message is empty or whitespace-only in en or ja", () => {
   );
   expect(blanks, `blank messages (locale: key): ${blanks.join(", ")}`).toEqual([]);
 });
+
+test("no message has leading or trailing whitespace in en or ja", () => {
+  const padded = (Object.entries({ en, ja }) as [string, Record<string, string>][]).flatMap(
+    ([locale, dictionary]) =>
+      Object.entries(dictionary)
+        .filter(([, message]) => message !== message.trim())
+        .map(([key]) => `${locale}: ${key}`),
+  );
+  expect(padded, `padded messages (locale: key): ${padded.join(", ")}`).toEqual([]);
+});
