@@ -12,3 +12,13 @@ test("every message has the same placeholders in en and ja", () => {
     .filter((entry) => entry.en.join(",") !== entry.ja.join(","));
   expect(mismatches).toEqual([]);
 });
+
+test("no message is empty or whitespace-only in en or ja", () => {
+  const blanks = (Object.entries({ en, ja }) as [string, Record<string, string>][]).flatMap(
+    ([locale, dictionary]) =>
+      Object.entries(dictionary)
+        .filter(([, message]) => message.trim() === "")
+        .map(([key]) => `${locale}: ${key}`),
+  );
+  expect(blanks, `blank messages (locale: key): ${blanks.join(", ")}`).toEqual([]);
+});
