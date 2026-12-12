@@ -13,7 +13,7 @@
   - 依存とロックファイル（どの階層でも）：`package.json`、`bun.lock`、`bun.lockb`、`package-lock.json`、`yarn.lock`、`*-lock.yaml`
   - ビルドやツールの設定（どの階層でも）：`tsconfig*.json`、`vite.config.*`。ルートの `.fallowrc*`、`.importlint*`
   - ルートの `scripts/`、`src/auth/`、`src/billing/`。どの階層でも `migrations/`
-  - 本番の SpacetimeDB モジュールの認証と秘密（`spacetimedb/src/auth.ts`、`spacetimedb/src/secret.ts`）。マージがそのまま本番へのデプロイになるため
+  - 本番の SpacetimeDB モジュールの認証と秘密（入口の `spacetimedb/src/auth.ts`・`secret.ts` と、本体の `spacetimedb/src/lib/binding.ts`・`guards.ts`・`secret.ts`。利用者の確定・所有者の確認・秘密の発行）。マージがそのまま本番へのデプロイになるため
   - テストの設定（`vitest.config.ts`）、デプロイ先の設定（`cloudflare.config.ts`）、AI 向けスキルの固定（`skills-lock.json`）、セキュリティ検査の設定（`.deepsec/`）
 - 変更の中身（どれか1つでもあれば聞く。旧工場の機械チェックが保留や push 拒否にしていたもの）：
   - バイナリファイル、シンボリックリンク、サブモジュールの追加・変更
@@ -38,8 +38,8 @@ squash でマージする。
 
 ## マージの後
 
-main への push で走るチェックのうち、`gates`・`e2e-gate`・`preflight`・`deploy`（ワークフロー `Deploy`：検査をもう一度流したうえで SpacetimeDB のモジュールと Web を本番へ出す）と `fallow`（ワークフロー `Fallow`）がすべて成功すること。
+main への push で、成功すべきチェックは `gates`・`e2e-gate`・`preflight`・`deploy`・`fallow` の5つ。前の4つは Deploy ワークフローの job で、検査をもう一度流したうえで SpacetimeDB のモジュールと Web を本番へ出す。`fallow` は Fallow ワークフローの job。
 マージはそのまま本番への反映になる。取り消しは前のモジュールと Web を出し直すことで、データは戻らない（AGENTS.md のとおり、URL を共有するまでは後方互換も保存データも気にしない方針なので、テーブル定義の変更は保護していない）。
-マージの前のチェックは `bun run verify` だけで、e2e と SpacetimeDB の接続テスト（`connection`）は流していない（ブラウザとローカルの SpacetimeDB が要るため）。どちらも CI の必須チェックで、`Deploy` もデプロイ前に e2e を流す。
+マージの前のチェックは `bun run verify` だけで、e2e と SpacetimeDB の接続テスト（connection）は流していない（ブラウザとローカルの SpacetimeDB が要るため）。どちらも CI の必須チェックで、Deploy ワークフローもデプロイ前に e2e を流す。
 main のチェックが揺らぎで赤くなっても、工場は修理の変更しかマージしなくなる。揺らぎと分かったら報告し、チェックを流し直すかは運用者が決める。
 失敗が変更のせいなら、その変更を直す作業を新しく起こす（取り消しは運用者が言ったときだけ）。
