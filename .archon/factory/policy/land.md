@@ -14,7 +14,7 @@
   - ビルドやツールの設定（どの階層でも）：`tsconfig*.json`、`vite.config.*`。ルートの `.fallowrc*`、`.importlint*`
   - ルートの `scripts/`、`src/auth/`、`src/billing/`。どの階層でも `migrations/`
   - 本番の SpacetimeDB モジュールの認証と秘密（入口の `spacetimedb/src/auth.ts`・`secret.ts` と、本体の `spacetimedb/src/lib/binding.ts`・`guards.ts`・`secret.ts`。利用者の確定・所有者の確認・秘密の発行）。マージがそのまま本番へのデプロイになるため
-  - テストの設定（`vitest.config.ts`）、デプロイ先の設定（`cloudflare.config.ts`）、AI 向けスキルの固定（`skills-lock.json`）、セキュリティ検査の設定（`.deepsec/`）
+  - テストの設定と土台（`vitest.config.ts`、`src/test-setup.ts`、`e2e/global-setup.ts`。必須のチェックを設定や土台で弱められるため）、デプロイ先の設定（`cloudflare.config.ts`）、AI 向けスキルの固定（`skills-lock.json`）、セキュリティ検査の設定（`.deepsec/`）
 - 変更の中身（どれか1つでもあれば聞く。旧工場の機械チェックが保留や push 拒否にしていたもの）：
   - バイナリファイル、シンボリックリンク、サブモジュールの追加・変更
   - テストファイルの削除や改名
