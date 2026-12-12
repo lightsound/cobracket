@@ -32,3 +32,15 @@ test("no message has leading or trailing whitespace in en or ja", () => {
   );
   expect(padded, `padded messages (locale: key): ${padded.join(", ")}`).toEqual([]);
 });
+
+test("en and ja have the same message keys", () => {
+  const onlyOne = [
+    ...Object.keys(en)
+      .filter((key) => !Object.hasOwn(ja, key))
+      .map((key) => `en: ${key}`),
+    ...Object.keys(ja)
+      .filter((key) => !Object.hasOwn(en, key))
+      .map((key) => `ja: ${key}`),
+  ].sort();
+  expect(onlyOne, `keys in only one locale (locale: key): ${onlyOne.join(", ")}`).toEqual([]);
+});
