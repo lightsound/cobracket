@@ -43,7 +43,7 @@ if (!pinned) {
     pinnedVersion = version;
   } else {
     problems.push(
-      `packageManager is \`${pinned}\`; the version must be exact (1.4.2), not a range or tag`,
+      `packageManager is \`${pinned}\`; the version must be exact (1.5.0), not a range or tag`,
     );
   }
 }
