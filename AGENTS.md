@@ -121,7 +121,7 @@ Two production surfaces (ADR 0010): the **SpacetimeDB module on Maincloud** (dat
 - A component owns its look: callers pass layout classes only (margin, width, placement), never color, padding, border or type (`no-restyle`, ADR 0012). A caller that needs a different look is a variant prop on the component, not a `class`
 - Never use `style` outside `src/bracket`; style with classes. Inside the Bracket, `style` only sets custom properties for runtime geometry and classes consume them (`style={{ "--card-x": ... }}` + `translate-x-(--card-x)`) (ADR 0012)
 - Do not change `host: '0.0.0.0'` or re-enable Solid devtools without installing its optional peer
-- Package manager is Bun 1.4 (`bun.lock`). Do not add npm or pnpm lockfiles
+- Package manager is Bun 1.5 (`bun.lock`). Do not add npm or pnpm lockfiles
 - Project decisions override generic skill advice: auth is the module's native Identity binding behind the isolated `src/lib/auth` module (ADR 0031) — anonymous identities in the current code, and from slice 1 of `docs/specs/events.md` an email one-time code, required on the whole Organizer side (ADR 0021, 0024); billing, custom domains, and similar capabilities are out of MVP scope (`docs/specs/mvp.md`)
 
 ## Cursor Cloud specific instructions
