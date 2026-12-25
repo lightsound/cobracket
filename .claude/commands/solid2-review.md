@@ -35,11 +35,16 @@ Steps:
      the call in the handler);
    - effect `apply` functions with expression bodies (`(t) => (document.title = t)`,
      `(v) => setX(v)`) — any return value but a cleanup halts reactivity; `onCleanup`
-     inside `apply` (never runs) or inside `onSettled`, and memos/effects/`flush()`
-     inside an `onSettled` callback (all throw);
+     inside `apply` (never runs) or inside `onSettled`, memos/effects/`flush()`
+     inside an `onSettled` callback (all throw), and signal writes inside
+     `onCleanup` (dev throws `[REACTIVE_WRITE_IN_OWNED_SCOPE]`; write from a
+     returned cleanup or use `{ ownedWrite: true }`)
+     <!-- upstream:oncleanup-write-owned-scope -->;
    - writes to a store outside its setter (`todos.push(x)`, `todo.done = ...` — ignored;
-     dev warns `[STORE_WRITE_OUTSIDE_SETTER]` <!-- upstream:store-write-outside-setter -->) and
-     `Map`/`Set`/`Date` fields mutated in a draft (not tracked);
+     dev warns `[STORE_WRITE_OUTSIDE_SETTER]` <!-- upstream:store-write-outside-setter -->),
+     `Map`/`Set`/`Date` fields mutated in a draft (not tracked), and reading a store
+     immediately after its setter expecting the new value (writes are staged until
+     flush <!-- upstream:store-write-flush-visibility -->);
    - app-wide state as a module-level signal/store instead of a provider at the root
      of `App` (shared across SSR requests);
    - value-form `createOptimisticStore([])` / `createOptimistic(v)` holding durable

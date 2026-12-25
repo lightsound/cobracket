@@ -14,8 +14,15 @@ import { Router } from "../router";
 type SharedView = TournamentView;
 
 export default function SharePage() {
+  return (
+    <Show when={getBackendUrl()} fallback={<SetupNotice />}>
+      <SharedPage />
+    </Show>
+  );
+}
+
+function SharedPage() {
   const { t } = useI18n();
-  if (!getBackendUrl()) return <SetupNotice />;
   const params = useParams(Router.paths.s);
   const shared = createBackendQuery(api.share.getSharedTournament, () => ({
     shareSlug: params.shareSlug,

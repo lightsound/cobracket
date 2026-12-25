@@ -20,8 +20,15 @@ type OrganizerView = OrganizerTournamentView;
 type OrganizerMatch = NonNullable<OrganizerView["bracket"]>["matches"][number];
 
 export default function TournamentPage() {
+  return (
+    <Show when={getBackendUrl()} fallback={<SetupNotice />}>
+      <TournamentRoute />
+    </Show>
+  );
+}
+
+function TournamentRoute() {
   const { t } = useI18n();
-  if (!getBackendUrl()) return <SetupNotice />;
   const params = useParams(Router.paths.t);
   // getTournament rejects unauthenticated callers, so the subscription must
   // wait for the restored session — otherwise a direct open or reload of
@@ -290,20 +297,24 @@ function RosterSection(props: {
 
   async function addSingle(event: SubmitEvent) {
     event.preventDefault();
+    const name = singleName();
+    const tournamentId = props.view.tournamentId;
     const ok = await run(() =>
       runMutation(api.roster.addParticipant, {
-        tournamentId: props.view.tournamentId,
-        name: singleName(),
+        tournamentId,
+        name,
       }),
     );
     if (ok) setSingleName("");
   }
 
   async function addBulk() {
+    const text = bulkText();
+    const tournamentId = props.view.tournamentId;
     const ok = await run(() =>
       runMutation(api.roster.addParticipants, {
-        tournamentId: props.view.tournamentId,
-        text: bulkText(),
+        tournamentId,
+        text,
       }),
     );
     if (ok) setBulkText("");
@@ -315,9 +326,10 @@ function RosterSection(props: {
     const target = index + delta;
     if (index < 0 || target < 0 || target >= order.length) return;
     [order[index], order[target]] = [order[target]!, order[index]!];
+    const tournamentId = props.view.tournamentId;
     void run(() =>
       runMutation(api.roster.reorderSeeding, {
-        tournamentId: props.view.tournamentId,
+        tournamentId,
         orderedParticipantIds: order,
       }),
     );
@@ -326,9 +338,8 @@ function RosterSection(props: {
   async function saveRename() {
     const participantId = editingId();
     if (participantId === null) return;
-    const ok = await run(() =>
-      runMutation(api.roster.renameParticipant, { participantId, name: draftName() }),
-    );
+    const name = draftName();
+    const ok = await run(() => runMutation(api.roster.renameParticipant, { participantId, name }));
     if (ok) setEditingId(null);
   }
 

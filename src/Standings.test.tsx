@@ -65,6 +65,7 @@ test("keeps its rows across a refetch and shows the champion when one arrives", 
     name: "champion",
   });
   const [standings, setStandings] = createSignal(placings(), { name: "standings" });
+  // oxlint-disable-next-line solid/reactivity -- the mount helper spreads props() inside JSX, so the getter runs in a tracked scope
   const host = mountStandings(() => ({
     standings: standings(),
     participants: PARTICIPANTS,
@@ -104,6 +105,7 @@ function fullStandings(): StandingsProps["standings"] {
 
 test("a full field of placements costs the table no per-row subscription", () => {
   const [standings, setStandings] = createSignal(fullStandings(), { name: "standings" });
+  // oxlint-disable-next-line solid/reactivity -- the mount helper spreads props() inside JSX, so the getter runs in a tracked scope
   const host = mountStandings(() => ({
     standings: standings(),
     participants: FULL_FIELD,

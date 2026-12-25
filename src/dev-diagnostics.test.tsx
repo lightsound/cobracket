@@ -1,6 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { createMemo, createSignal, flush, resolve } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { createMemo, createSignal, flush, Loading, resolve } from "solid-js";
 import { expectSilentHold, mount } from "./test-setup";
 import { initDevDiagnostics } from "./dev-diagnostics";
 

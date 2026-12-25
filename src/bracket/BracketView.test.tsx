@@ -98,6 +98,7 @@ test("renders every match with its participants, scores and ready marker", () =>
 test("survives a refetch that replaces every match object", () => {
   const [matches, setMatches] = createSignal(semisAndFinal(), { name: "matches" });
   const [ready, setReady] = createSignal(["w2m1"], { name: "ready" });
+  // oxlint-disable-next-line solid/reactivity -- the mount helper spreads props() inside JSX, so the getter runs in a tracked scope
   const host = mountBracket(() => ({
     matches: matches(),
     participants: PARTICIPANTS,
@@ -225,6 +226,7 @@ const MANY_PARTICIPANTS = Array.from({ length: 32 }, (_, index) => ({
 
 test("a tournament-sized bracket costs the list no per-row subscription", () => {
   const [matches, setMatches] = createSignal(bigBracket(), { name: "matches" });
+  // oxlint-disable-next-line solid/reactivity -- the mount helper spreads props() inside JSX, so the getter runs in a tracked scope
   const host = mountBracket(() => ({
     matches: matches(),
     participants: MANY_PARTICIPANTS,

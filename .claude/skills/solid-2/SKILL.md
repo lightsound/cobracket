@@ -157,7 +157,17 @@ setProfile((draft) => { draft.name = name; });
 A signal may hold a promise, so `setSignal` has no such rule. A store setter called
 at component-body top level is a write in an owned scope — dev throws
 `[REACTIVE_WRITE_IN_OWNED_SCOPE]` (rc.9 closed the exemption store writes had) <!-- upstream:store-write-owned-scope --> — so
-seed the shape through the `createStore` argument or a derivation.
+seed the shape through the `createStore` argument or a derivation. That initial
+value (and a derivation's seed) is typed `NoFn<T>` — `T` for non-function `T`,
+`never` for a function type — because a bare function argument is the derived
+form, not a value to store; wrap a function value in an object (or `markRaw` it
+inside one). <!-- upstream:nofn-type-export -->
+
+**Store writes are staged.** Reading the store immediately after the setter
+returns the pre-write value; the new value commits at flush, exactly like a
+signal write. Code that must observe its own write synchronously is structured
+wrong — derive from the input, or `flush()` in tests/imperative integration
+only. <!-- upstream:store-write-flush-visibility -->
 
 **The store itself is read-only; only the draft writes.** An assignment or mutating
 call on the store proxy outside a setter is *ignored* — no throw, the value does not
@@ -212,7 +222,9 @@ subscribers under the path re-run and row identity is lost. In order of preferen
    automatically (keyed by `"id"`), surviving items keep proxy identity.
 2. Manual merge: `setTodos(reconcile(fresh, 'id'))`, or on a nested slot
    `setState((draft) => { reconcile(fresh, 'id')(draft.todos); })`. Positional data
-   (fixed-shape dashboards): `reconcile(next, null)`.
+   (fixed-shape dashboards): `reconcile(next, null)`. Applying `reconcile(...)` to a
+   draft returns `undefined` — it mutates the draft; do not chain or read a result.
+   <!-- upstream:store-write-flush-visibility -->
 
 Plain non-reactive view for logging/serialization: `snapshot(store)`. It is not a copy —
 subtrees with no pending changes are the store's own objects, so mutating the snapshot
@@ -322,7 +334,12 @@ returns the value it set. Dev throws `effect callback returned an invalid cleanu
 production throws a `TypeError` on the next run, and both halt the whole
 reactive system (`[REACTIVITY_HALTED]`). TypeScript reports it as TS2345; a JS project
 gets no warning. The cleanup of an effect is the `apply` return value — `onCleanup`
-inside `apply` has no owner and never runs (`[NO_OWNER_CLEANUP]`). The two-phase
+inside `apply` has no owner and never runs (`[NO_OWNER_CLEANUP]`). Writing a
+signal inside `onCleanup` (registered in a memo or an effect compute) throws
+`[REACTIVE_WRITE_IN_OWNED_SCOPE]` in dev — the cleanup runs in its registered
+owned scope. Write from a cleanup *returned* by `apply` / `onSettled`, which is
+allowed, or create the signal with `{ ownedWrite: true }` for genuinely
+internal state. <!-- upstream:oncleanup-write-owned-scope --> The two-phase
 signature itself is enforced: `createEffect(compute)` with no apply function throws
 `[MISSING_EFFECT_FN]` in dev <!-- upstream:missing-effect-fn --> (prod dies on the same call with an uncoded
 `TypeError`).
@@ -959,6 +976,10 @@ needed. Never write `value()!` to narrow by hand (`solid2-kit check` flags it):
 ```
 
 Plain ternaries remain fine when no narrowing is involved (`{open() ? <A /> : <B />}`).
+Do not rewrite an eligible `<Show>` (only `when`/`fallback`, no `keyed`/spread) as a
+ternary for performance: production compiles it to a conditional itself (compiler
+`lowerShow`, default `!dev`), while dev keeps the component and its diagnostics.
+<!-- upstream:lower-show-compiler -->
 
 Default `Show` keeps children mounted across truthy changes. Add `keyed` to remount when the
 value's identity changes (child then receives the raw value, like React's `key` reset).
@@ -1320,6 +1341,11 @@ boundaries <!-- upstream:caught-reactive-read -->. Ownerless creation warns rath
 for an effect created outside any root or component, `[NO_OWNER_BOUNDARY]` for a
 boundary invoked outside a reactive context, and `[RUN_WITH_DISPOSED_OWNER]` for
 `runWithOwner` on a disposed owner <!-- upstream:ownerless-and-disposed --> — none of them is ever disposed.
+Creating a computation via `runWithOwner` on an *ancestor* of the running code
+warns `[RUN_WITH_ANCESTOR_OWNER]`: it is not disposed with the running code and
+its place among the ancestor's children shifts hydration ids — make a dedicated
+scope up front (`const scope = createRoot(() => getOwner())`) for lazy work.
+<!-- upstream:run-with-ancestor-owner -->
 Each entry carries a stable `[CODE]`, what the runtime observed, an owner chain
 (`in <App> › <Cart> › <LineItem>`), and — since rc.16, under `vite dev` — an
 `at src/Cart.tsx:12:5` line naming where the scope was created (the compiler's
