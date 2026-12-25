@@ -38,6 +38,11 @@
     },
     {
       "file": ".fallowrc.jsonc",
+      "hash": "3520cdf6677f27655b77ac7cd3d7a4f7e89f7c8c3214e47df036d22c9e578495",
+      "count": 1
+    },
+    {
+      "file": ".fallowrc.jsonc",
       "hash": "3ffc31164576f6b156e84bdcc62578e8c88a5048d1091cef2f9c757f1959c3f6",
       "count": 1
     },
@@ -49,11 +54,6 @@
     {
       "file": ".fallowrc.jsonc",
       "hash": "933f9e9e47fa5904cdd9a858118135c6f3ed53723487bbeeb5cdcca356792304",
-      "count": 1
-    },
-    {
-      "file": ".fallowrc.jsonc",
-      "hash": "a1b264dc76042877d95c1678e93d53bfc2cc0ea65893e2f820c76df6dfc88f37",
       "count": 1
     },
     {
