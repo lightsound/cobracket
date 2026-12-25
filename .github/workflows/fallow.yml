@@ -17,10 +17,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: fallow-rs/fallow@8cc305d74aeb77b7ab316388f8ab41cce20a394f # v3
+      - uses: fallow-rs/fallow@e36b983adf074a1382fb1041fa1a40068986a69d # v4.0.1
         with:
+          version: 4.0.1
           auto-changed-since: false
-          fail-on-issues: true
+          findings-gate: true
           type-aware: auto
           comment: true
-          score: true

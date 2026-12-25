@@ -58,8 +58,8 @@ This file gives coding agents project-specific context. Keep it short and update
 - Import boundaries: `bun run lint:imports` ([ImportLint](https://github.com/uhyo/import-lint): each directory is a package; exports are package-private unless tagged `/** @public */`. Model and fixing guide: `.cursor/skills/import-lint/SKILL.md`, or `bun x import-lint explain <rule>`)
 - Comment guard: `bun run lint:comments` — prose comments are banned outside the checked-in baseline (`scripts/lint-comments.baseline.json`), which may only shrink: a new prose comment fails, and so does a baseline entry whose comment no longer exists. Machine directives are not prose and stay exempt (import-lint tags, fallow/oxlint suppressions with their reasons, shebangs, `/// <reference>` tags). A fact worth keeping belongs in an ADR or a doc, not a comment; the audit process and the ratchet update procedure are the `/delete-comment` skill (`.claude/skills/delete-comment/SKILL.md`)
 - Update Solid agent guidance: `bunx solid2-kit sync` (rules, skills, and the managed AGENTS.md/CLAUDE.md blocks are owned by [solid2-agent-kit](https://github.com/lightsound/solid2-agent-kit); do not edit them by hand)
-- Fallow: `bun run fallow` (full), `bun run fallow:audit` (changed files), `bun run fallow:ci` (what the CI `fallow` job checks, and part of `verify`). The CI job never installs dependencies, and fallow answers differently when `node_modules` exists: measured on the ADR 0020 split, a local run reported none of five findings CI failed on (four private-type-leaks, one unused devDependency) and a copy without `node_modules` reported all five. `fallow:ci` runs on such a copy of the working tree, so trust it, not a plain local run, to predict CI. `fallow` is pinned exactly in `package.json` because the CI action installs whatever version that field names
-- Fallow agent surfaces: `.cursor/mcp.json` / `.mcp.json` (`fallow-mcp` entry only), skills under `.agents/skills/fallow` and `.claude/skills/fallow`. Re-run with `bunx fallow agent install` (byte-stable). Do not run `fallow similar-code setup` unless a human asks.
+- Fallow: `bun run fallow` (full), `bun run fallow:audit` (changed files), `bun run fallow:ci` (what the CI `fallow` job checks, and part of `verify`). The CI job never installs dependencies, and fallow answers differently when `node_modules` exists: measured on the ADR 0020 split, a local run reported none of five findings CI failed on (four private-type-leaks, one unused devDependency) and a copy without `node_modules` reported all five. `fallow:ci` runs on such a copy of the working tree, so trust it, not a plain local run, to predict CI. `fallow` is pinned exactly in `package.json`, and the CI action names the same version in its `version` input (`.github/workflows/fallow.yml`) — bump both together
+- Fallow agent surfaces: `.cursor/mcp.json` / `.mcp.json` (`fallow-mcp --read-only` entry only), skills under `.agents/skills/fallow{,-setup}` and `.claude/skills/fallow{,-setup}`, gate hooks in `.claude/hooks/` and `.cursor/hooks/`. Re-run with `bun x fallow setup agent install` (byte-stable; delete any `.grok/` it writes — Cursor is the harness here). Do not run `fallow similar-code setup` unless a human asks.
 
 ## Production deployment
 
@@ -83,13 +83,13 @@ Two production surfaces (ADR 0010): the **SpacetimeDB module on Maincloud** (dat
 
 ## Fallow
 
-- Every rule is `error` except `policy-violation`, which is `off` because no `rulePacks` are authored. Do not demote a rule to warn; turn it off only if the finding cannot be true for this repo, and say why in `.fallowrc.jsonc`.
+- Every rule is `error` except `policy-violation` (off: no `rulePacks` are authored) and the two audit-only notices `diverged-clone-sibling` / `added-dependency` (off: a clone sibling diverging and a dependency being added are review context, not defects). Do not demote a rule to warn; turn it off only if the finding cannot be true for this repo, and say why in `.fallowrc.jsonc`.
 - fallow sees dead code in `spacetimedb/` normally — no plugin makes its files entry points or credits their exports — so an unused export in the module is reported like anywhere else (ADR 0031).
-- `coverage-gaps` gates `fallow health --coverage-gaps` and nothing else: the default run and `fallow audit` do not consult it, so it can exit 1 without turning CI red. Read its **listing**, not its percentage — it is a static test-dependency graph, which cuts both ways: `src/router.ts` lazy-importing every page made it count `src/pages/Tournament.tsx` as covered the moment any page had a test while nothing exercised a line of it, and now it counts `scripts/lint-theme.ts` as untested although `scripts/lint-theme.test.ts` drives it through six cases — as a subprocess, which is the only way to exercise a Bun script with its own `Glob` and cwd, and a subprocess is not an import edge. That file is the whole remaining listing (97.9%), so this rule's floor is 1 and a green run is not available; the same applies to any future script tested this way.
+- `coverage-gaps` is `error` and the v4 default run consults it: the listing is currently empty (100% file coverage in the static test-dependency graph). Read its **listing**, not its percentage — the graph cuts both ways: `src/router.ts` lazy-importing every page once made it count `src/pages/Tournament.tsx` as covered the moment any page had a test while nothing exercised a line of it, and a script tested only as a subprocess has no import edge from its test, so such a file needs a reasoned `fallow-ignore-file coverage-gaps` (as `cloudflare.config.ts` and `scripts/lint-theme.ts` carry) rather than a threshold change.
 - Type-aware analysis is on (`typeAware.enabled`, `require: best-effort`). Prefer `--type-aware --symbol-impact` / `fallow inspect --file <path>` before deleting a symbol.
 - Use `fallow audit --format json --quiet` before committing AI-generated changes.
-- Use `fallow dead-code --format json --quiet`, `fallow dupes --format json --quiet`, and `fallow health --format json --quiet` for targeted checks.
-- Use `fallow list --entry-points --format json --quiet` and `fallow list --boundaries --format json --quiet` to inspect project shape.
+- Use `fallow dead-code --format json --quiet`, `fallow duplication --format json --quiet`, and `fallow health --format json --quiet` for targeted checks.
+- Use `fallow project info --format json --quiet` and `fallow project boundaries --format json --quiet` to inspect project shape.
 - Solid 2 start mode has no `src/main.tsx`. Keep `src/App.tsx` and `src/Document.tsx` in `.fallowrc.jsonc` `entry` or they look unused.
 - `fallow doctor` checks project readiness (config, workspaces, type-aware companion, caches) without analysing or mutating anything. Run it first when a fallow command behaves oddly, before re-running the analysis.
 - Two tools guard imports, on different axes, and neither replaces the other. ImportLint works at **export** granularity (every directory is a package; exports are package-private unless tagged `/** @public */`) — that is what holds a risky dependency behind a narrow module (ADR 0004) and what blocks `src/` from reaching the backend module's internals. fallow `boundaries` works at **zone** granularity (which directories may import which), which ImportLint cannot express once an export is `@public` and therefore visible app-wide. The one zone rule configured is exactly that gap: `src/bracket` (the pure layout layer, ADR 0007) may import no other zone, so it cannot acquire a backend client through the seam's (`src/lib/backend`) `@public` exports. Verified both ways — that import passes ImportLint and fails fallow. Do not restate ImportLint's model as zones.
@@ -105,7 +105,7 @@ Two production surfaces (ADR 0010): the **SpacetimeDB module on Maincloud** (dat
 | prioritize refactoring | `fallow health --hotspots --targets` |
 | ask who owns code | `fallow health --ownership` |
 | check untested-but-reachable code | `fallow health --coverage-gaps` |
-| consolidate duplication | `fallow dupes --trace dup:<fingerprint>` |
+| consolidate duplication | `fallow duplication --trace dup:<fingerprint>` |
 | find feature flags | `fallow flags` |
 | check which architecture rules apply to a file before changing it | `fallow guard <files>` |
 | surface security candidates | `fallow security` |
@@ -151,33 +151,13 @@ Two production surfaces (ADR 0010): the **SpacetimeDB module on Maincloud** (dat
 ---
 
 <!-- fallow:setup-hooks:start -->
-## Fallow local gate
+## Fallow checks
 
-Before any `git commit` or `git push`, run `fallow audit --format json --quiet --explain --gate-marker agent`. If the verdict is `fail`, fix the reported findings before retrying. Treat JSON runtime errors like `{ "error": true, ... }` as non-blocking.
+Use fallow for code-quality, cleanup, and setup tasks in this repository. Fallow checks the changed code before each `git commit` and `git push`. `fallow setup agent install` adds a `PreToolUse` hook for Claude Code and Codex and a `beforeShellExecution` hook for Grok Build (formerly Cursor). Each hook blocks the command when the verdict is `fail`. When no hook runs the gate, run `fallow audit --format json --quiet --explain --gate-marker agent` before each commit and push. If the verdict is `fail`, fix the reported findings before you try again. A JSON runtime error such as `{ "error": true, ... }` does not block, unless `FALLOW_GATE_STRICT=1` is set.
 
-Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. Set `[audit] gate = "all"` in `fallow.toml` to gate every finding in changed files.
+Audit defaults to `gate=new-only`: only findings introduced by the current changeset affect the verdict. Inherited findings on touched files are reported under `attribution` and annotated with `introduced: false`, but do not block the commit. Set `"audit": { "gate": "all" }` in `.fallowrc.jsonc` to gate every finding in changed files.
 
-For non-skill agents, treat the task map below as the local onboarding source: run the listed fallow command before destructive edits, before commits, and before pull request handoff.
-
-## Fallow task map
-
-| When the agent is about to... | Run |
-|---|---|
-| delete an "unused" export or file | `fallow dead-code --trace <file>:<export>` |
-| prove a TypeScript symbol's exact consumers before refactoring | `fallow dead-code --type-aware --symbol-impact <file>:<export-or-class.method>` |
-| find how one module reaches another | `fallow trace --path <from> <to>` (Reports `reachable: false` instead of failing when no import path exists; type-only hops are reported, not skipped.) |
-| delete an "unused" dependency | `fallow dead-code --trace-dependency <name>` |
-| commit or open a PR | `fallow audit --base <ref>` |
-| read a diff before approving it | `fallow review --base <ref> --brief` (orientation, never gates: deterministic and always exit 0, unlike the audit row) |
-| prioritize refactoring | `fallow health --hotspots --targets` |
-| ask who owns code | `fallow health --ownership` |
-| check untested-but-reachable code | `fallow health --coverage-gaps` |
-| consolidate duplication | `fallow dupes --trace dup:<fingerprint>` |
-| find feature flags | `fallow flags` |
-| check which architecture rules apply to a file before changing it | `fallow guard <files>` |
-| surface security candidates | `fallow security` |
-| understand a finding | `fallow explain <issue-type>` |
-| scope a monorepo | `--workspace <glob> / --changed-workspaces <ref>` (global flags, prefix any command) |
+The `fallow` skill has the task map and the rules for edits, cleanup, and complexity findings. `fallow setup agent install` writes that skill. Without skills, read the same task map from `fallow schema` (`task_matrix`).
 <!-- fallow:setup-hooks:end -->
 
 <!-- agent-rules:begin source=base rev=749176a6369bb4206fc0ffb6e49329cf01c72040 hash=0ba521f2f137b14e657ffd3de0f4dc764d5a943199c3fd62f6e307f8d64cfbe1 -->
