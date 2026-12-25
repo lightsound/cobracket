@@ -19,6 +19,9 @@
     "beforeShellExecution": [
       {
         "command": "node node_modules/solid2-agent-kit/bin/solid2-kit.mjs hook cursor"
+      },
+      {
+        "command": ".cursor/hooks/fallow-gate.sh"
       }
     ]
   }

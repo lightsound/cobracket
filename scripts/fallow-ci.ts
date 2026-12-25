@@ -27,7 +27,7 @@ if (import.meta.main) {
     }
     const fallow = spawnSync(
       join(root, "node_modules/.bin/fallow"),
-      ["--fail-on-issues", "--quiet"],
+      ["--fail-on-findings", "--quiet"],
       { cwd: copy, stdio: "inherit" },
     );
     process.exitCode = fallow.status ?? 1;

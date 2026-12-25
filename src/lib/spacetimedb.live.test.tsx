@@ -326,9 +326,7 @@ afterAll(async () => {
   await shutdown();
 });
 
-test("runs a sixteen-player double elimination live through the adapter", async () => {
-  const host = mount(() => <App />);
-
+async function createLiveCup(host: HTMLElement): Promise<void> {
   await waitFor("the create form", () => host.querySelector("form") !== null);
   type(field(host, "Tournament name"), "Live Cup");
   type(field(host, "Discipline"), "Chess");
@@ -355,7 +353,11 @@ test("runs a sixteen-player double elimination live through the adapter", async 
     "31 match cards",
     () => host.querySelectorAll("button[style*='--card-x']").length === 31,
   );
+}
 
+async function publishAndReportFirstMatch(
+  host: HTMLElement,
+): Promise<() => HTMLAnchorElement | undefined> {
   // Publish, then report the first ready match through its dialog.
   // The Share link's intent fires ahead of the report step: a real
   // click is preceded by link intent (hover/focus), which is what
@@ -371,12 +373,23 @@ test("runs a sixteen-player double elimination live through the adapter", async 
     (host.querySelector("main")?.textContent ?? "").includes("Published"),
   );
   shareAnchor()?.dispatchEvent(new Event("focusin", { bubbles: true }));
+  await reportFirstMatch(host);
+  return shareAnchor;
+}
+
+async function reportFirstMatch(host: HTMLElement): Promise<void> {
   const card = [...host.querySelectorAll<HTMLButtonElement>("button[style*='--card-x']")].find(
     (candidate) => !candidate.disabled,
   );
   if (!card) throw new Error("no reportable match card");
   card.click();
   await waitFor("the report dialog", () => document.body.querySelector("form.max-w-sm") !== null);
+  const { winner, before } = submitReportDialog(host);
+  await waitFor("the dialog to close", () => document.body.querySelector("form.max-w-sm") === null);
+  await waitFor("the winner to advance", () => occurrences(host, winner) > before);
+}
+
+function submitReportDialog(host: HTMLElement): { winner: string; before: number } {
   const dialog = document.body.querySelector("form.max-w-sm");
   const radios = [...(dialog?.querySelectorAll<HTMLInputElement>("input[type=radio]") ?? [])];
   const winnerLabel = radios[0]?.closest("label")?.textContent ?? "";
@@ -386,9 +399,13 @@ test("runs a sixteen-player double elimination live through the adapter", async 
   radios[0]?.click();
   flush();
   dialog?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-  await waitFor("the dialog to close", () => document.body.querySelector("form.max-w-sm") === null);
-  await waitFor("the winner to advance", () => occurrences(host, winner) > before);
+  return { winner, before };
+}
 
+test("runs a sixteen-player double elimination live through the adapter", async () => {
+  const host = mount(() => <App />);
+  await createLiveCup(host);
+  const shareAnchor = await publishAndReportFirstMatch(host);
   shareAnchor()?.click();
   await waitFor(
     "31 shared match cards",

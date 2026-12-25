@@ -4,8 +4,13 @@
       "command": "npx",
       "args": [
         "--no",
-        "fallow-mcp"
-      ]
+        "--",
+        "fallow-mcp",
+        "--read-only"
+      ],
+      "env": {
+        "FALLOW_MCP_SKILLS": "off"
+      }
     }
   }
 }
