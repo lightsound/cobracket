@@ -5,7 +5,7 @@
     "": {
       "name": "cobracket",
       "dependencies": {
-        "@fontsource-variable/space-grotesk": "^5.3.0",
+        "@fontsource-variable/space-grotesk": "^5.3.1",
         "@solidjs/router": "2.0.1",
         "@solidjs/web": "^2.0.4",
         "@spacetimedb/crypto": "0.1.0",
@@ -14,7 +14,7 @@
         "tailwindcss": "^4.3.5",
       },
       "devDependencies": {
-        "@import-lint/cli": "^0.1.10",
+        "@import-lint/cli": "^0.2.0",
         "@shadcn/lint": "^0.2.5",
         "@solidjs/diagnostics": "^2.0.4",
         "@solidjs/vite-plugin": "^3.0.1",
@@ -24,7 +24,7 @@
         "fallow": "3.48.0",
         "fallow-type-aware": "3.48.0",
         "happy-dom": "^21.0.4",
-        "playwright-core": "1.65.1",
+        "playwright-core": "1.66.1",
         "solid2-agent-kit": "0.30.0",
         "typescript": "7.1.2",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
@@ -88,7 +88,7 @@
 
     "@fallow-cli/win32-x64-msvc": ["@fallow-cli/win32-x64-msvc@3.48.0", "", { "os": "win32", "cpu": "x64" }, "sha512-WRUCOGocIlqKCTH7LxbVBE8dDobuvauoO4HHw4mENs96XefXue2rmIo/nb7cniBYs4DSGBox2fH1eU5LuRTc7A=="],
 
-    "@fontsource-variable/space-grotesk": ["@fontsource-variable/space-grotesk@5.3.0", "", {}, "sha512-2IxmvfB08i9vnGB3Ym/AXvhRE+8XOjWMXIyDum03c+tPwH0FUoMNQfGpU8NXPxjbws0Vvss3AH0Zqt4oJBBAdw=="],
+    "@fontsource-variable/space-grotesk": ["@fontsource-variable/space-grotesk@5.3.1", "", {}, "sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
@@ -144,19 +144,19 @@
 
     "@img/sharp-win32-x64": ["@img/sharp-win32-x64@0.35.5", "", { "os": "win32", "cpu": "x64" }, "sha512-x76eH0vEiHlcMQu8Y8IenntaACtddpT6W0wmXtWrnKcnKI7ME5DdgqhAD6SEWOEl1v2zDvkZDhFA9KnURwpfqg=="],
 
-    "@import-lint/cli": ["@import-lint/cli@0.1.10", "", { "optionalDependencies": { "@import-lint/darwin-arm64": "0.1.10", "@import-lint/darwin-x64": "0.1.10", "@import-lint/linux-arm64-gnu": "0.1.10", "@import-lint/linux-x64-gnu": "0.1.10", "@import-lint/linux-x64-musl": "0.1.10", "@import-lint/win32-x64": "0.1.10" }, "bin": { "import-lint": "bin/import-lint.js" } }, "sha512-6jZPuBnq+YQWfst/6j2NUvA60Hvc6BfSmXenOZVP1zEUmvKsE1pZ1G1c/ZfzvqV1ky4ovyENtiutGo1JqAyxTQ=="],
+    "@import-lint/cli": ["@import-lint/cli@0.2.0", "", { "optionalDependencies": { "@import-lint/darwin-arm64": "0.2.0", "@import-lint/darwin-x64": "0.2.0", "@import-lint/linux-arm64-gnu": "0.2.0", "@import-lint/linux-x64-gnu": "0.2.0", "@import-lint/linux-x64-musl": "0.2.0", "@import-lint/win32-x64": "0.2.0" }, "bin": { "import-lint": "bin/import-lint.js" } }, "sha512-YHF5MU2AdPlAwXRm7H/Y7nFgXteRXM5Eg2dY1NNQHo6CRoAketGdXW4JdyT//xUkEFKWY3I9VA9v6Fdt5dLfiA=="],
 
-    "@import-lint/darwin-arm64": ["@import-lint/darwin-arm64@0.1.10", "", { "os": "darwin", "cpu": "arm64" }, "sha512-NsKCJjxMhZI7/rNnMrpjKBufTYWwpFa6cQphWemlezoljlnCGOpdGYt45rI7k+/kJtuP0JwpGSChx0/bzGC+6A=="],
+    "@import-lint/darwin-arm64": ["@import-lint/darwin-arm64@0.2.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-HFdc2Ni6heIwzobamcQR62UhsyBKP8kXi+5rElGvCFqCXZhJSP7uKCeOl45cFG+QR5AB0jhN+ZqznAxQe7H6Lg=="],
 
-    "@import-lint/darwin-x64": ["@import-lint/darwin-x64@0.1.10", "", { "os": "darwin", "cpu": "x64" }, "sha512-ZdIUzUnDfu1bN9Q1Z/K8SDmbC2jIf7tlZ7KswgGbFm6At5bHnoas6RFtNLFdMkqBpJ8U5/q7pMReP5UXxNJ+1g=="],
+    "@import-lint/darwin-x64": ["@import-lint/darwin-x64@0.2.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-TMfJP0kKBxqk9MLCmAcqXHnZ+yNMBkvzHlfj/7f5CbmKLMOwtzSP+9ba2bz442iwJdF668kycSpFwPtou0qhHw=="],
 
-    "@import-lint/linux-arm64-gnu": ["@import-lint/linux-arm64-gnu@0.1.10", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-0FhzblsgGLy32UnP4l0i4lUNBn2PKt2mebvIjhx5qXO4PUr1hhpw6CCIkRld4P4If9nK50sVE6M9NQv+JfMvcQ=="],
+    "@import-lint/linux-arm64-gnu": ["@import-lint/linux-arm64-gnu@0.2.0", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-jWPV7UYh+EGDFA9nv5XGQW+7gJwowRDSR6yGAIcQGy2oE5Iz/LYK2eAEiM5nmNv/WBb81FnLqETjEy4IJWo8Bw=="],
 
-    "@import-lint/linux-x64-gnu": ["@import-lint/linux-x64-gnu@0.1.10", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-iuytq2YCtHAG75aZLU98m74u0oXzQPWKEFSVKiuWHY5C7qST7i+TU4JBryIg8JNwQCFsmMPmUtWiPXNavrZpnw=="],
+    "@import-lint/linux-x64-gnu": ["@import-lint/linux-x64-gnu@0.2.0", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-zvGlm0QpnYebwFGDodlg4RplB9vz377HHf5VIpqJJfkfiNpsSNNqnLj95V6b1vCqSDWRHe+9ayxqNAKpD7uAEw=="],
 
-    "@import-lint/linux-x64-musl": ["@import-lint/linux-x64-musl@0.1.10", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-e3f33JYipbEuWsZhPlJ0S3/2TnS4koHo4+ON7gev/2ulrOdgL5gIQyOh3cXeDrSEW5MWRkfegej8EL4heClBbw=="],
+    "@import-lint/linux-x64-musl": ["@import-lint/linux-x64-musl@0.2.0", "", { "os": "linux", "cpu": "x64", "libc": "musl" }, "sha512-MB/2yzYUyxSXc4hABb24GrgjzK6iB1O5PqCfSEUMgpckxs2ewdk+pttLmr52iexdc/i1j9vaAua9Xbz++Y1yMQ=="],
 
-    "@import-lint/win32-x64": ["@import-lint/win32-x64@0.1.10", "", { "os": "win32", "cpu": "x64" }, "sha512-4aFkFecjvJOkJWTGn8WfzkwqcWyoLk+ibv66dSEKZEQBYFOijdNlYxjDkQcp2sI673GNDxyaggz8f+LSyCwheg=="],
+    "@import-lint/win32-x64": ["@import-lint/win32-x64@0.2.0", "", { "os": "win32", "cpu": "x64" }, "sha512-UV56/XFsc6tdyqW+lmXuzMxAyI3xM9MjOXifJ+CN1ZKPUXE7xyF3CPdlnh8J/ThvCcC8isDtvEMdUdLrZMoB1Q=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -614,7 +614,7 @@
 
     "picomatch": ["picomatch@4.0.7", "", {}, "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="],
 
-    "playwright-core": ["playwright-core@1.65.1", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw=="],
+    "playwright-core": ["playwright-core@1.66.1", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg=="],
 
     "pngjs": ["pngjs@7.0.0", "", {}, "sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow=="],
 
