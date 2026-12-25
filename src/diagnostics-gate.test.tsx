@@ -1,8 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
-import { createMemo, createSignal, flush, For, resolve, Show } from "solid-js";
-import { Loading } from "@solidjs/web";
+import { createMemo, createSignal, flush, For, Loading, resolve, Show } from "solid-js";
 import { WIDE_SCOPE_SOURCES } from "./diagnostics-verdict";
 import { expectDiagnostics, expectSilentHold, expectWideScope, mount } from "./test-setup";
 

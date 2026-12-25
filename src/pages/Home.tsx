@@ -15,8 +15,15 @@ import { useOrganizer } from "../organizer";
 import { Router } from "../router";
 
 export default function Home() {
+  return (
+    <Show when={getBackendUrl()} fallback={<SetupNotice />}>
+      <HomePage />
+    </Show>
+  );
+}
+
+function HomePage() {
   const { t } = useI18n();
-  if (!getBackendUrl()) return <SetupNotice />;
   const organizer = useOrganizer();
 
   return (

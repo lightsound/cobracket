@@ -31,8 +31,8 @@
   // happy-dom is resolved by name the same way and is deliberately absent:
   // fallow does not report it (it knows the built-in vitest environments),
   // and an ignore for a rule that never fires is a stale suppression.
-  // @shadcn/lint is loaded by Oxlint from the `lint.jsPlugins` strings
-  // in vite.config.ts; nothing imports it.
+  // @shadcn/lint and eslint-plugin-solid are loaded by Oxlint from the
+  // `lint.jsPlugins` strings in vite.config.ts; nothing imports them.
   // @import-lint/cli is run by its bin name, `import-lint`, from the
   // lint:imports script, which fallow does not map back to the package.
   // spacetimedb is the runtime of the generated client bindings
@@ -48,6 +48,7 @@
   "ignoreDependencies": [
     "@import-lint/cli",
     "@shadcn/lint",
+    "eslint-plugin-solid",
     "solid2-agent-kit",
     "@spacetimedb/crypto",
     "spacetimedb",

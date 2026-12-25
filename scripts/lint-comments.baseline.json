@@ -38,6 +38,11 @@
     },
     {
       "file": ".fallowrc.jsonc",
+      "hash": "3520cdf6677f27655b77ac7cd3d7a4f7e89f7c8c3214e47df036d22c9e578495",
+      "count": 1
+    },
+    {
+      "file": ".fallowrc.jsonc",
       "hash": "3ffc31164576f6b156e84bdcc62578e8c88a5048d1091cef2f9c757f1959c3f6",
       "count": 1
     },
@@ -53,11 +58,6 @@
     },
     {
       "file": ".fallowrc.jsonc",
-      "hash": "a1b264dc76042877d95c1678e93d53bfc2cc0ea65893e2f820c76df6dfc88f37",
-      "count": 1
-    },
-    {
-      "file": ".fallowrc.jsonc",
       "hash": "acd9d78c4758fef54542b98dcd05ee3d20a2826e2a473515c1effcae8173edd3",
       "count": 1
     },
@@ -68,7 +68,7 @@
     },
     {
       "file": ".github/workflows/ci.yml",
-      "hash": "3534245e85a5b419a8257213015fa3d9c90a2cfdbf03ba9b671e6d8d7ebfed88",
+      "hash": "0b7a77a76786597d0dc11e24d4be6e267952a9aaa18b6e2b5beefc27405d26ea",
       "count": 1
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "file": ".github/workflows/ci.yml",
-      "hash": "b86fa72088425406b1609eb88c81d00f63d3a8baaea42ffda08a8563d93490b4",
+      "hash": "aa8be75f7c1e9403712f2ffa4004a42ba873bc2c0e50be67089b1406950772e0",
       "count": 1
     },
     {
@@ -203,12 +203,12 @@
     },
     {
       "file": "e2e/global-setup.ts",
-      "hash": "da4baa9609eaa534fdb4c84df56c35d670c56a0df382fdaf48641e1b3d18c168",
+      "hash": "d0a19a26c365c42b5d914339e947e1d15940218fef494c96ca2184f2fb275a0d",
       "count": 1
     },
     {
       "file": "e2e/global-setup.ts",
-      "hash": "ea34dc7037376db43ac85a8d6e47c2216f2b4652d0186e9b46c83598e3794d7b",
+      "hash": "da4baa9609eaa534fdb4c84df56c35d670c56a0df382fdaf48641e1b3d18c168",
       "count": 1
     },
     {
@@ -373,11 +373,6 @@
     },
     {
       "file": "spacetimedb/connection/gating.test.ts",
-      "hash": "552e04780f4efa3035f6bc55752d70e50149cff521d7be10faf2b98b8add47d1",
-      "count": 1
-    },
-    {
-      "file": "spacetimedb/connection/gating.test.ts",
       "hash": "5e11a49af9817905054d6a1af7faef736d1dfd88e6cae1436c0c6cdb9ba32f17",
       "count": 1
     },
@@ -398,17 +393,17 @@
     },
     {
       "file": "spacetimedb/connection/gating.test.ts",
+      "hash": "db87c2578665be674130076765d8b31e7bae7062b2911d2a7a69cf1ec46016d6",
+      "count": 1
+    },
+    {
+      "file": "spacetimedb/connection/gating.test.ts",
       "hash": "fd948d1b50c1ac4266fa1cadf488ddb129d06b5a799469e1a9da910870b11c48",
       "count": 1
     },
     {
       "file": "spacetimedb/connection/global-setup.ts",
       "hash": "157773fd2d140897c45bcfe65da93d13d1af34943650c453ddd0633d4fc66ed3",
-      "count": 1
-    },
-    {
-      "file": "spacetimedb/connection/global-setup.ts",
-      "hash": "3036517ba6ed8c0025517589352dca90154a80ef72246fc3136cf3f98788fcd0",
       "count": 1
     },
     {
@@ -428,7 +423,12 @@
     },
     {
       "file": "spacetimedb/connection/global-setup.ts",
-      "hash": "ea34dc7037376db43ac85a8d6e47c2216f2b4652d0186e9b46c83598e3794d7b",
+      "hash": "b382f6b3899b81f4d2940c398bb4e6417f9de87234a15d04ccb591e07f9a873f",
+      "count": 1
+    },
+    {
+      "file": "spacetimedb/connection/global-setup.ts",
+      "hash": "d0a19a26c365c42b5d914339e947e1d15940218fef494c96ca2184f2fb275a0d",
       "count": 1
     },
     {
@@ -533,6 +533,11 @@
     },
     {
       "file": "spacetimedb/spike/verify-read-surfaces.ts",
+      "hash": "036e9fac05b9a743a20691b32b0212f4567d05e372c963a00714b5833a2ac862",
+      "count": 1
+    },
+    {
+      "file": "spacetimedb/spike/verify-read-surfaces.ts",
       "hash": "3f680a659eaa5ec9f2cbb149b0ef538c285dba0df4b99de7bc50095265f06ccc",
       "count": 1
     },
@@ -548,11 +553,6 @@
     },
     {
       "file": "spacetimedb/spike/verify-read-surfaces.ts",
-      "hash": "8c0eae5b1b3b8518a789a112ddf7c016d3a9e14487cd469c130404674f2e6dbc",
-      "count": 1
-    },
-    {
-      "file": "spacetimedb/spike/verify-read-surfaces.ts",
       "hash": "9d23c76426fa189156ac0c72853330eccfee06f1c3e846f14137cffcdf883b92",
       "count": 1
     },
@@ -563,12 +563,12 @@
     },
     {
       "file": "spacetimedb/spike/verify-read-surfaces.ts",
-      "hash": "d56514c31d99fcaac0e7489805d5436f6bcb628eb33a27ee0574f478efbd72a7",
+      "hash": "d0a19a26c365c42b5d914339e947e1d15940218fef494c96ca2184f2fb275a0d",
       "count": 1
     },
     {
       "file": "spacetimedb/spike/verify-read-surfaces.ts",
-      "hash": "ea34dc7037376db43ac85a8d6e47c2216f2b4652d0186e9b46c83598e3794d7b",
+      "hash": "d56514c31d99fcaac0e7489805d5436f6bcb628eb33a27ee0574f478efbd72a7",
       "count": 1
     },
     {
@@ -838,7 +838,7 @@
     },
     {
       "file": "spacetimedb/test/harness.ts",
-      "hash": "ad1eaead363d98e02e5ce661c161e3b305fb7f018c5492f3fb3bdf1076a72dee",
+      "hash": "ff53934375a0e8dc7ca149fc7d5398cbc8a783c0e14db5ba7cac9e3596bcb324",
       "count": 1
     },
     {
@@ -1103,12 +1103,12 @@
     },
     {
       "file": "src/lib/spacetimedb-model.ts",
-      "hash": "22679b71deb368da8c17aece949234a1aa3b8b9cc532e8072df7dd1109b4a783",
+      "hash": "1993124778b3172f1fe4d84fba9faadcfc0e37130379cf764cad48ac26f11ba8",
       "count": 1
     },
     {
       "file": "src/lib/spacetimedb-model.ts",
-      "hash": "265b8c506ac6efe382871ac8b47d5f04d7eb15e3b9b7ccebd8b079358144d570",
+      "hash": "22679b71deb368da8c17aece949234a1aa3b8b9cc532e8072df7dd1109b4a783",
       "count": 1
     },
     {
@@ -1203,17 +1203,17 @@
     },
     {
       "file": "src/lib/spacetimedb.live.test.tsx",
+      "hash": "d0a19a26c365c42b5d914339e947e1d15940218fef494c96ca2184f2fb275a0d",
+      "count": 1
+    },
+    {
+      "file": "src/lib/spacetimedb.live.test.tsx",
       "hash": "dbacd76fb90c9ac13925119e19ac9d3136b1cb67d5357ce106d4db664bdbda2d",
       "count": 1
     },
     {
       "file": "src/lib/spacetimedb.live.test.tsx",
       "hash": "de35b2fed7f3f70555541def0844819b604788d2bb666fad80f7c0fba79cc193",
-      "count": 1
-    },
-    {
-      "file": "src/lib/spacetimedb.live.test.tsx",
-      "hash": "ea34dc7037376db43ac85a8d6e47c2216f2b4652d0186e9b46c83598e3794d7b",
       "count": 1
     },
     {
@@ -1298,11 +1298,6 @@
     },
     {
       "file": "src/lib/spacetimedb.ts",
-      "hash": "9ce6678e786430a1f60f7e6a93b783e4ed6374b5069915a8d517018132ff1232",
-      "count": 1
-    },
-    {
-      "file": "src/lib/spacetimedb.ts",
       "hash": "a307adcb08edb8dc0858419c5de0edbf12c319a93d93cd569c77f0b24a227b04",
       "count": 1
     },
@@ -1314,6 +1309,11 @@
     {
       "file": "src/lib/spacetimedb.ts",
       "hash": "aee3d80c3fa23ae4b24c17df7c9ae73d28f22b423374ac918388db1850ae16ef",
+      "count": 1
+    },
+    {
+      "file": "src/lib/spacetimedb.ts",
+      "hash": "b05215797bdb9f353ea07119e957b5955c9d6ca5c85d5b8ffb838d44377447c9",
       "count": 1
     },
     {
